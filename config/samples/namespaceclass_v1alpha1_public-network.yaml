@@ -1,0 +1,26 @@
+apiVersion: akuity.io/v1alpha1
+kind: NamespaceClass
+metadata:
+  name: public-network
+spec:
+  prune: true
+  resources:
+    - name: ingress-policy
+      applyPolicy: Apply
+      manifest:
+        apiVersion: networking.k8s.io/v1
+        kind: NetworkPolicy
+        metadata:
+          name: allow-public-ingress
+        spec:
+          podSelector: {}
+          policyTypes: ["Ingress"]
+          ingress:
+            - {}
+    - name: app-sa
+      applyPolicy: Apply
+      manifest:
+        apiVersion: v1
+        kind: ServiceAccount
+        metadata:
+          name: app-sa

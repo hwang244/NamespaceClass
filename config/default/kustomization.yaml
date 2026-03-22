@@ -1,0 +1,6 @@
+namespace: namespaceclass-system
+resources:
+  - ../crd
+  - ../rbac
+  - ../manager
+  - namespace.yaml

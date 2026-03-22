@@ -1,0 +1,4 @@
+resources:
+  - namespaceclass_v1alpha1_public-network.yaml
+  - namespaceclass_v1alpha1_internal-network.yaml
+  - core_v1_namespace_web-portal.yaml

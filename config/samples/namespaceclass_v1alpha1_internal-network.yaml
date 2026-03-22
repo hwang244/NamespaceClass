@@ -1,0 +1,25 @@
+apiVersion: akuity.io/v1alpha1
+kind: NamespaceClass
+metadata:
+  name: internal-network
+spec:
+  prune: true
+  resources:
+    - name: vpn-restrict
+      applyPolicy: Apply
+      manifest:
+        apiVersion: networking.k8s.io/v1
+        kind: NetworkPolicy
+        metadata:
+          name: allow-only-vpn
+        spec:
+          podSelector: {}
+          policyTypes: ["Ingress", "Egress"]
+          ingress:
+            - from:
+                - ipBlock:
+                    cidr: 10.0.0.0/8
+          egress:
+            - to:
+                - ipBlock:
+                    cidr: 10.0.0.0/8

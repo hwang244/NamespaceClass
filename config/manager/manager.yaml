@@ -1,0 +1,33 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: namespaceclass-controller-manager
+  namespace: namespaceclass-system
+  labels:
+    app.kubernetes.io/name: namespaceclass-controller
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: namespaceclass-controller
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: namespaceclass-controller
+    spec:
+      serviceAccountName: namespaceclass-controller-manager
+      containers:
+        - name: manager
+          image: namespaceclass-controller:latest
+          imagePullPolicy: IfNotPresent
+          command:
+            - /manager
+          args:
+            - --leader-elect
+          resources:
+            requests:
+              cpu: 100m
+              memory: 128Mi
+            limits:
+              cpu: 500m
+              memory: 512Mi
